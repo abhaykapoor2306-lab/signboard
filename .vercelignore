@@ -1,0 +1,10 @@
+node_modules
+.next
+.data
+demo
+backups
+test-results
+playwright-report
+.env
+.env.*
+!.env.example

@@ -1,0 +1,14 @@
+{
+	# A certificate is issued on the first visit, but only for hosts the app recognises.
+	on_demand_tls {
+		ask http://app:3000/api/internal/tls
+	}
+}
+
+https:// {
+	tls {
+		on_demand
+	}
+	encode zstd gzip
+	reverse_proxy app:3000
+}

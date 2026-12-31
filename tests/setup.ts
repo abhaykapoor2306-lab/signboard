@@ -1,0 +1,12 @@
+process.env.PGLITE_DIR ??= "memory://";
+process.env.SANDBOX = "true";
+process.env.APP_URL = "http://app.test";
+process.env.SITES_DOMAIN = "sites.test";
+process.env.PORTAL_HOSTS = "portal.agency.test";
+process.env.META_APP_SECRET = "meta-secret";
+process.env.META_WEBHOOK_VERIFY_TOKEN = "verify-me";
+process.env.RAZORPAY_WEBHOOK_SECRET = "rzp-secret";
+process.env.STRIPE_WEBHOOK_SECRET = "stripe-secret";
+process.env.CRON_SECRET = "cron-secret";
+process.env.SELLER_GSTIN = "07AAAAA0000A1Z5";
+process.env.SELLER_STATE = "Delhi";

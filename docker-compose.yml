@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { POSTGRES_USER: signboard, POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD}", POSTGRES_DB: signboard }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U signboard"], interval: 5s, retries: 20 }
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: { DATABASE_URL: "postgres://signboard:${DB_PASSWORD}@db:5432/signboard" }
+    depends_on: { db: { condition: service_healthy } }
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { DATABASE_URL: "postgres://signboard:${DB_PASSWORD}@db:5432/signboard", BACKUP_DIR: /backups }
+    volumes: ["./scripts/backup.sh:/backup.sh:ro", "./backups:/backups"]
+    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 86400; done"]
+    depends_on: { db: { condition: service_healthy } }
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [app]
+volumes: { db: {}, caddy: {} }
